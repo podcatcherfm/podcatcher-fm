@@ -373,17 +373,18 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.045em; line-height: 1.02; }
 
 /* caption styles. All sit inside the 9:16 safe zone (clear of the right-hand app buttons), higher than before;
    Difference keeps its own spot. None of them wobble: the spoken word changes colour or block, nothing jumps. */
-.demo[data-s="mini"] .line { font: 600 6.6cqw/1.2 var(--font); letter-spacing: -.02em; text-shadow: 0 1px 3px rgba(0,0,0,.45), 0 2px 14px rgba(0,0,0,.55); }
+/* the tight dark edge keeps white and gold words readable on a white shirt; on dark footage it disappears */
+.demo[data-s="mini"] .line { font: 600 6.6cqw/1.2 var(--font); letter-spacing: -.02em; text-shadow: 0 0 .35cqw rgba(0,0,0,.8), 0 .2cqw 1cqw rgba(0,0,0,.75), 0 .5cqw 3.6cqw rgba(0,0,0,.6); }
 .demo[data-s="mini"] w { color: rgba(255,255,255,.4); transition: color .12s; }
 .demo[data-s="mini"] w.seen { color: #fff; }
-.demo[data-s="edit"] .line { font: 600 6.85cqw/1.12 var(--font); letter-spacing: -.025em; text-shadow: 0 2px 16px rgba(0,0,0,.5); }
+.demo[data-s="edit"] .line { font: 600 6.85cqw/1.12 var(--font); letter-spacing: -.025em; text-shadow: 0 0 .35cqw rgba(0,0,0,.8), 0 .2cqw 1cqw rgba(0,0,0,.75), 0 .5cqw 3.6cqw rgba(0,0,0,.6); }
 .demo[data-s="edit"] w { opacity: 0; transform: translateY(6px); transition: opacity .18s, transform .3s var(--ease); }
 .demo[data-s="edit"] w.seen { opacity: 1; transform: none; }
 .demo[data-s="edit"] w.k { font: italic 400 9.5cqw/1 "Instrument Serif", Georgia, serif; letter-spacing: 0; color: #ffe9a8; }
 .demo[data-s="karaoke"] .line { font: 800 7.4cqw/1.08 var(--font); text-transform: uppercase; letter-spacing: -.02em;
   text-shadow: 0 2px 0 rgba(0,0,0,.7), 0 3px 8px rgba(0,0,0,.55), 0 6px 26px rgba(0,0,0,.5); }
 .demo[data-s="karaoke"] w.on { color: var(--green); }
-.demo[data-s="high"] .line { font: 800 6.85cqw/1.25 var(--font); letter-spacing: -.02em; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
+.demo[data-s="high"] .line { font: 800 6.85cqw/1.25 var(--font); letter-spacing: -.02em; text-shadow: 0 0 .35cqw rgba(0,0,0,.8), 0 .2cqw 1cqw rgba(0,0,0,.75), 0 .5cqw 3.6cqw rgba(0,0,0,.6); }
 .demo[data-s="high"] w { padding: 0 .14em; border-radius: 6px; transition: background .1s, color .1s; }
 .demo[data-s="high"] w.on { background: #9ccfff; color: #0b0d12; text-shadow: none; }
 /* Hormozi: Montserrat Black caps, 2-3 words, each word pops in as it's said. Colour is NOT the spoken word (that's
