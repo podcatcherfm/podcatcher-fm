@@ -729,7 +729,9 @@ i.rend { background: linear-gradient(100deg, #ececea 30%, #f8f8f6 50%, #ececea 7
 .seg2.lt { background: #f1f1ee; } .seg2.lt u { text-transform: none; letter-spacing: 0; font-size: 11px; } .seg2.lt u.on { box-shadow: 0 1px 2px rgba(0,0,0,.1); }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .two div { display: grid; gap: 4px; } .two small { color: #8a8a92; font-size: 10.5px; }
 .two span { background: #1c1c20; border-radius: 8px; padding: 7px 10px; color: #8a8a92; }
-.live { background: #ecf8ef; border: 1px solid #c9ecd2; color: #1f7a3e; border-radius: 8px; padding: 8px; text-align: center; font-weight: 500; margin-bottom: 8px; }
+/* the green status chip only: the player's live mode is also called .live and was picking up this fill, border and
+   padding (a pale strip under the video) */
+.live:not(.demo):not(.demo *) { background: #ecf8ef; border: 1px solid #c9ecd2; color: #1f7a3e; border-radius: 8px; padding: 8px; text-align: center; font-weight: 500; margin-bottom: 8px; }
 .prow { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid #f0f0ec; }
 .prow img, .prow .rss { width: 18px; height: 18px; } .prow b { font-weight: 500; } .prow span { margin-left: auto; color: var(--ok); font-size: 11px; }
 .ctiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
