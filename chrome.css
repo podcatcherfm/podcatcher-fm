@@ -27,3 +27,13 @@
 html, body { overflow-x: clip; }
 @media (max-width: 900px) { input, select, textarea { font-size: 16px !important; } }   /* iPhones zoom into any field under 16px */
 a, button, label, .tcard, .snd, .rail-nav { touch-action: manipulation; }                  /* no double-tap zoom; pinch still works */
+
+/* touch screens: everything tappable is thumb-sized. The extra is invisible: nothing looks bigger (iPhone test 2026-12-25) */
+@media (pointer: coarse) {
+  .foot .row > nav { gap: 0; } .foot .row > nav a { padding: 11px; }
+  .foot .row > .social { gap: 0; } .foot .row > .social a { padding: 8px 5px; }
+  .foot .row { row-gap: 8px; }
+  .snd::after, .switch::after { content: ""; position: absolute; inset: -8px; } .switch::after { inset: -10px; }
+  .sliders input[type=range] { height: 36px; }
+  .doc-toc a { padding: 11px 0; }
+}
