@@ -102,7 +102,7 @@
 .ch.trl img { position: absolute; inset: 0; margin: auto; } .ch.trl::before, .ch.trl::after { content: none; }
 
 /* ── the thumbnail editor ── */
-.thu .bs { z-index: 3; padding: 0 24px 22px; user-select: auto; } .ts { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; } .ts-c { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #0c0b0a; box-shadow: 0 0 0 1px #ffffff14, 0 30px 70px -30px #000; } .ts-c img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .28s ease; } .ts-c .on { opacity: 1; }
+.thu .bs { z-index: 3; padding: 0 24px 22px; } .ts { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; } .ts-c { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #0c0b0a; box-shadow: 0 0 0 1px #ffffff14, 0 30px 70px -30px #000; } .ts-c img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .28s ease; } .ts-c .on { opacity: 1; }
 .bc.thu { height: auto; } .fxm .bc.thu { height: auto; max-width: 860px; } .fxm .bc.thu .bs { padding: 24px; }
 /* ── the guest's page, as it is (app/r/[token]) ── */
 .gue { --lit: #5a3a0d; } .gp { --a: #e6b65a; } .gp-in { padding: 176px 18px 34px; } .gp-back { left: 0; width: 100%; height: 300px; opacity: 1; filter: none; -webkit-mask-image: linear-gradient(#000 50%, transparent); mask-image: linear-gradient(#000 50%, transparent); } .gp-back video { width: 100%; height: 100%; object-fit: cover; object-position: 42% 0; } .gp-show small { color: var(--a); } .gp-show img { box-shadow: 0 0 0 1px #ffffff1a, 0 10px 50px -14px var(--a); } .gp-w { margin: 9px 0 0; font-size: 15px; color: var(--i2); } .gp-f { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .gp-f span { font-size: 12px; line-height: 1.25; }
@@ -177,7 +177,7 @@
 .tl { grid-template-columns: minmax(0, 1fr); } .tl-w { min-width: 0; width: 100%; } .tl-w span { flex-shrink: 1; }
 
 /* ── seventh round: the writing card ── */
-.thu { grid-column: 1 / 8; } .tit { grid-column: 8 / 13; height: auto; min-height: 640px; } .tit .bs { z-index: 10; padding: 0 22px 22px; user-select: auto; display: flex; } .wr { flex: 1; min-width: 0; display: flex; flex-direction: column; } .wr button { border: 0; font: inherit; color: inherit; cursor: pointer; } 
+.thu { grid-column: 1 / 8; } .tit { grid-column: 8 / 13; height: auto; min-height: 640px; } .tit .bs { z-index: 10; padding: 0 22px 22px; display: flex; } .wr { flex: 1; min-width: 0; display: flex; flex-direction: column; } .wr button { border: 0; font: inherit; color: inherit; cursor: pointer; } 
 .wr-t { display: flex; gap: 2px; margin: 16px -4px 14px; padding: 4px; border-radius: 99px; background: #ffffff12; box-shadow: inset 0 0 0 1px #ffffff14; overflow-x: auto; scrollbar-width: none; } .wr-t button { flex: 1 0 auto; min-height: 38px; padding: 0 12px; border-radius: 99px; background: none; color: var(--i2); font-size: 14px; font-weight: 580; } .wr-t [aria-selected="true"] { background: #f6f6f7; color: #0b0b0c; } .wr-b { position: relative; flex: 1; min-height: 330px; } .wr-p[hidden], .wr [hidden] { display: none; } .wr-p { animation: wr-in .85s cubic-bezier(.2, .8, .2, 1); } @keyframes wr-in { from { opacity: 0; transform: translateY(10px); } }
 
 .ch.x { background: #0b0b0f; box-shadow: 0 0 0 1px #ffffff2e; } 
@@ -310,6 +310,10 @@ body > header, body > nav, .nav, .te, .te * { -webkit-user-select: none; user-se
 .fxm :is(h2, h3, h4, p, b, small, span, button, li) { overflow-wrap: break-word; } .fxm .mcol > *, .fxm .mbody > * { min-width: 0; max-width: 100%; }
 /* keyboard only: a ring on films and sliders too */
 :is(video, input[type=range]):focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+/* things you grab, swipe or tap fast never turn blue, also in Safari and DuckDuckGo (they need their own spelling); while something is being dragged, nothing on the page does. Fields you type in stay normal */
+.bs, .bs *, .fw, .fw *, .deck, .deck *, .reel, .big, .fxm .mcol, .fxm .mcol *, .av, .av *, #try .demo, #try .demo *, .rail, .rail *, .demo-styles, .fq-t, html.drag, html.drag * { -webkit-user-select: none; user-select: none; }
+.bs img, .fxm .mcol img, .av img, .fw img, .deck img { -webkit-user-drag: none; -webkit-touch-callout: none; }
+:is(.bs, .mcol, .av, #try, html.drag) :is(input, textarea, [contenteditable=true], [contenteditable=""]) { -webkit-user-select: text; user-select: text; }
 
 /* ── the last third (fin.py) ── */
 .trysec .eyebrow, .appsec .eyebrow, .whosec .eyebrow, #faq .eyebrow { font: 500 15px/1.4 var(--font); letter-spacing: -.01em; text-transform: none; color: #a9a9b2; }
