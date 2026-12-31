@@ -54,8 +54,9 @@
                   pneed: "Needs", date: "Date", location: "Location", episodes: "Episodes a month", budget: "Budget",
                   request: "Request", who: "They are", about: "About", message: "Message" };
 
+  let busy = false;   // one send at a time: a second tap while it is on its way does nothing
   form.addEventListener("submit", async (e) => {
-    e.preventDefault(); msg.textContent = "";
+    e.preventDefault(); if (busy) return; msg.textContent = "";
     if (form.company_site.value) return;                          // bots fill the hidden field
     let ok = true;
     $$(".q:not(.off) [required]", form).forEach((el) => {
@@ -66,8 +67,10 @@
     if (!ok) { msg.textContent = "A couple of things still need filling in."; return; }
     const data = collect(), url = form.dataset.endpoint;
     if (url) {
-      try { const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }); if (!r.ok) throw 0; }
+      busy = true; const late = new AbortController(), clock = setTimeout(() => late.abort(), 25000);
+      try { const r = await fetch(url, { signal: late.signal, method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }); if (!r.ok) throw 0; }
       catch { msg.textContent = "That didn't send. Try again in a minute."; return; }
+      finally { busy = false; clearTimeout(clock); }
     } else {
       // no webhook yet: hand it to the visitor's email app, already written
       const body = Object.entries(data).filter(([k]) => k !== "topic" && k !== "page")
