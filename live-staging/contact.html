@@ -20,6 +20,7 @@
 <meta property="og:image" content="https://podcatcher.fm/live-staging/og-clips-1.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Not just another podcast tool. &quot;Not just another&quot; is crossed out in red, with podcast clips around it."><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","@id":"https://podcatcher.fm/contact#page","url":"https://podcatcher.fm/contact","name":"Get early access to Podcatcher","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://podcatcher.fm/#site","url":"https://podcatcher.fm/","name":"Podcatcher"},"publisher":{"@type":"Organization","@id":"https://podcatcher.fm/#org","name":"Podcatcher","url":"https://podcatcher.fm/"},"description":"Podcatcher is invite-only right now. Tell us about your show and you're on the list. Questions, production and privacy requests go here too.","primaryImageOfPage":{"@type":"ImageObject","url":"https://podcatcher.fm/live-staging/og-clips-1.jpg","width":1200,"height":630}}</script>
+<style>.fm-done h2:focus{outline:none}.fm-none{display:inline-flex;align-items:center;gap:10px;margin-top:12px;font-size:15px;color:var(--grey,#a9a9b2);cursor:pointer}.fm-none input{width:20px;height:20px;margin:0;accent-color:#fff}[data-find] input:disabled{opacity:.4}[data-done-try][hidden]{display:none}</style>
 </head>
 <body class="fm-page">
 
@@ -52,33 +53,13 @@
         <label class="q f" data-path="all"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
       </div>
 
-      <!-- 1. early access -->
+      <!-- 1. early access: five things in all -->
+      <div class="q f" data-path="early" data-find><span><label for="find">Where can we find your show?</label></span>
+        <input id="find" name="listen_link" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="YouTube, Spotify, Instagram, website">
+        <label class="fm-none"><input type="checkbox" name="has_show" value="Not yet"><span>Not started yet</span></label></div>
       <fieldset class="q" data-path="early"><legend>Which sounds like you?</legend><div class="chips one">
         <label><input type="radio" name="who_early" value="I make a podcast"><span>I make a podcast</span></label>
         <label><input type="radio" name="who_early" value="I make podcasts for others"><span>I make podcasts for others</span></label></div></fieldset>
-      <fieldset class="q" data-path="early"><legend>Do you have a show yet?</legend><div class="chips one">
-        <label><input type="radio" name="has_show" value="Yes"><span>Yes</span></label>
-        <label><input type="radio" name="has_show" value="Not yet"><span>Not yet</span></label></div></fieldset>
-      <div class="row2">
-        <label class="q f" data-path="early"><span>Show or company</span><input name="show"></label>
-        <label class="q f" data-path="early"><span>Podcast host <small>Where your RSS feed lives</small></span>
-          <select name="host"><option value="">Choose one</option><option>Spotify for Creators</option><option>Buzzsprout</option><option>Libsyn</option><option>Podbean</option><option>Transistor</option><option>Captivate</option><option>RSS.com</option><option>Riverside</option><option>Flightcast</option><option>Other</option><option>None yet</option></select></label>
-      </div>
-      <div class="row2">
-        <label class="q f" data-path="early"><span>RSS feed link <small>Optional</small></span><input name="rss" type="url" placeholder="https://"></label>
-        <label class="q f" data-path="early"><span>Spotify or Apple link <small>Optional</small></span><input name="listen_link" type="url" placeholder="https://"></label>
-      </div>
-      <fieldset class="q" data-path="early"><legend>Your social channels <small>Add as many as you like</small></legend>
-        <div class="links" data-links="socials">
-          <input name="socials" type="url" placeholder="https://instagram.com/yourshow">
-        </div>
-        <button type="button" class="add-link" data-add="socials">+ Add another</button>
-      </fieldset>
-      <fieldset class="q" data-path="early"><legend>How often do you release?</legend><div class="chips one">
-        <label><input type="radio" name="cadence" value="Weekly or more"><span>Weekly or more</span></label>
-        <label><input type="radio" name="cadence" value="Every two weeks"><span>Every two weeks</span></label>
-        <label><input type="radio" name="cadence" value="Monthly"><span>Monthly</span></label>
-        <label><input type="radio" name="cadence" value="Not launched yet"><span>Not launched yet</span></label></div></fieldset>
 
       <!-- 2. podcast production / 3. media production -->
       <label class="q f" data-path="production podcast"><span>Company or organization <small>Optional</small></span><input name="company" autocomplete="organization"></label>
@@ -143,8 +124,9 @@
 
       <div class="fm-done" data-done hidden>
         <span class="tick" aria-hidden="true"></span>
-        <h2>Got it.</h2>
+        <h2 data-done-title tabindex="-1">Got it.</h2>
         <p data-done-text>We'll get back to you soon.</p>
+        <a class="btn w" href="/live-staging/#try" data-done-try hidden>Try it with your show</a>
       </div>
     </form>
   </div>
@@ -155,7 +137,7 @@
   <nav aria-label="Footer"><a href="/live-staging/contact?topic=general">Contact</a><a href="/live-staging/privacy">Privacy</a><a href="/live-staging/terms">Terms</a></nav>
   <div class="social"><a href="https://www.instagram.com/podcatcher.fm/" aria-label="Podcatcher on Instagram" rel="me noopener" target="_blank"><img src="/live-staging/media/s/social-instagram.png" alt="" width="28" height="28"></a><a href="https://www.tiktok.com/@podcatcher.fm" aria-label="Podcatcher on TikTok" rel="me noopener" target="_blank"><img src="/live-staging/media/s/social-tiktok.png" alt="" width="28" height="28"></a><a href="https://www.youtube.com/@podcatcher" aria-label="Podcatcher on YouTube" rel="me noopener" target="_blank"><img src="/live-staging/media/s/social-youtube.png" alt="" width="28" height="28"></a><a href="https://www.linkedin.com/company/podcatcher/" aria-label="Podcatcher on LinkedIn" rel="me noopener" target="_blank"><img src="/live-staging/media/s/social-linkedin.png" alt="" width="28" height="28"></a><a href="https://www.facebook.com/people/Podcatcher/61577664298441/" aria-label="Podcatcher on Facebook" rel="me noopener" target="_blank"><img src="/live-staging/media/s/social-facebook.png" alt="" width="28" height="28"></a></div>
 </div><div class="wrap legal"><span>© 2026 Podcatcher · Austin, Texas</span></div></footer>
-<script src="/live-staging/assets/contact.33aa8f30.js" defer></script>
+<script src="/live-staging/assets/contact-new.921afb8f.js" defer></script>
 <script src="/live-staging/assets/chrome.866c3128.js" defer></script>
 </body>
 </html>
