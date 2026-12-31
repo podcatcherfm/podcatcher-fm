@@ -120,7 +120,7 @@
 @media (prefers-reduced-motion: reduce) { .gw { height: auto; } .gw .gue { position: relative; top: 0; } .gue .gp { overflow: hidden auto; } }
 .ts-l { min-height: 116px; align-items: start; } @media (max-width: 700px) { .ts-l { min-height: 104px; } .gw .gue { height: calc(100svh - 92px); min-height: 560px; top: 80px; } .gue .gp { top: 212px; } .gue .bt { padding-top: 20px; } }
 /* ── how to use it, in every pop-up ── */
-.mhow { padding: clamp(28px, 4vw, 52px) clamp(22px, 4.5vw, 60px); border-top: 1px solid var(--ln); } .mhow h4 { font-size: clamp(22px, 2.4vw, 30px); font-weight: 620; letter-spacing: -.035em; line-height: 1.12; margin: 0 0 22px; max-width: 24ch; text-wrap: balance; } .mhow ol { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 44px; } .mhow li { counter-increment: s; position: relative; padding-left: 40px; color: var(--i2); font-size: 15.5px; line-height: 1.55; } .mhow li::before { content: counter(s); position: absolute; left: 0; top: 1px; font: 600 15.5px/1.5 var(--font); color: var(--i3); font-variant-numeric: tabular-nums; } .mhow b { display: block; color: var(--i1); font-weight: 600; letter-spacing: -.01em; margin-bottom: 3px; } .fxm .mh p { font-size: 17px; line-height: 1.55; max-width: 66ch; } .fxm .m3 p { font-size: 15px; } @media (max-width: 700px) { .mhow ol { grid-template-columns: 1fr; } }
+.mhow { padding: clamp(28px, 4vw, 52px) clamp(22px, 4.5vw, 60px); border-top: 1px solid var(--ln); } .mhow h4 { font-size: clamp(22px, 2.4vw, 30px); font-weight: 620; letter-spacing: -.035em; line-height: 1.12; margin: 0 0 22px; max-width: 24ch; text-wrap: balance; } .mhow ol { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px 44px; } .mhow li { counter-increment: s; position: relative; padding-left: 40px; color: var(--i2); font-size: 15.5px; line-height: 1.55; } .mhow li::before { content: counter(s); position: absolute; left: 0; top: 1px; font: 600 15.5px/1.5 var(--font); color: var(--i3); font-variant-numeric: tabular-nums; } .mhow b { display: block; color: var(--i1); font-weight: 600; letter-spacing: -.01em; margin-bottom: 3px; } .fxm .mh p { font-size: 17px; line-height: 1.55; max-width: 66ch; } .fxm .m3 p { font-size: 15px; } @media (max-width: 700px) { .mhow ol { grid-template-columns: minmax(0, 1fr); } }
 .fxm .mbody:focus, .fxm .mbody:focus-visible { outline: 0; }
 @media (max-width: 700px) { .bc.stu { height: 760px; } .fxm .bc.stu { height: 560px; } .st-p.guest video { object-position: 50% 62%; } }
 
@@ -307,7 +307,9 @@ body > header, body > nav, .nav, .te, .te * { -webkit-user-select: none; user-se
 /* the marker under "cancel their plans" is drawn by the scroll, left to right; without the script it's simply there */
 .mk-u svg { clip-path: inset(-60% calc(101% - var(--u, 1) * 104%) -60% -3%); }
 /* somebody who reads with very big letters: a word longer than its line breaks instead of running out of the pop-up */
-.fxm :is(h2, h3, h4, p, b, small, span, button, li) { overflow-wrap: break-word; } .fxm .mcol > *, .fxm .mbody > * { min-width: 0; }
+.fxm :is(h2, h3, h4, p, b, small, span, button, li) { overflow-wrap: break-word; } .fxm .mcol > *, .fxm .mbody > * { min-width: 0; max-width: 100%; }
+/* keyboard only: a ring on films and sliders too */
+:is(video, input[type=range]):focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 /* ── the last third (fin.py) ── */
 .trysec .eyebrow, .appsec .eyebrow, .whosec .eyebrow, #faq .eyebrow { font: 500 15px/1.4 var(--font); letter-spacing: -.01em; text-transform: none; color: #a9a9b2; }
