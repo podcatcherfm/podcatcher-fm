@@ -228,7 +228,7 @@
 
 /* the thumbnail card, 31 December: he stays, everything around him changes */
 .te-c .eg, .te-c .el { position: absolute; inset: 0; pointer-events: none; transition: opacity .4s; } .te-c .eg { background: linear-gradient(transparent 62%, #080605db); } .te-c .el { background: linear-gradient(transparent 46%, #0009 76%, #000000db); } .te-c .el[hidden] { display: none; } .te-c [hidden] { display: none !important; } .te-c .ep-bw { filter: grayscale(1) contrast(1.05); } .te-c .ep-l { -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%); mask-image: linear-gradient(90deg, transparent, #000 9%); } .te-c .ep-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--er) - 13%), transparent calc(var(--er) - .5%)); mask-image: linear-gradient(90deg, #000 calc(var(--er) - 13%), transparent calc(var(--er) - .5%)); }
-.te-l.grounds i { width: 116px; aspect-ratio: 16 / 9; background: #18181b url(../media/th2/grounds.webp) calc(var(--n) * 100% / 4) 0 / 500% 100%; } .te-seg button { padding: 0 15px; } @media (max-width: 700px) { .te-seg button { padding: 0 13px; font-size: 13.5px; } .te-l.grounds i { width: 104px; } }
+.te-l.grounds i { width: 116px; aspect-ratio: 16 / 9; background: #18181b url(../media/th2/grounds6.webp) calc(var(--n) * 100% / 5) 0 / 600% 100%; } .te-seg button { padding: 0 15px; } @media (max-width: 700px) { .te-seg button { padding: 0 13px; font-size: 13.5px; } .te-l.grounds i { width: 104px; } }
 
 .te-r small { white-space: nowrap; }
 
